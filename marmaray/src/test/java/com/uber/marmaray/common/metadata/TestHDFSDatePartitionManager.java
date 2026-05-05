@@ -18,7 +18,6 @@ package com.uber.marmaray.common.metadata;
 
 import com.google.common.base.Optional;
 import com.uber.marmaray.common.configuration.Configuration;
-import com.uber.marmaray.common.configuration.HiveSourceConfiguration;
 import com.uber.marmaray.utilities.FSUtils;
 import org.apache.hadoop.fs.FileSystem;
 import org.apache.hadoop.fs.Path;
@@ -79,7 +78,7 @@ public class TestHDFSDatePartitionManager {
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-05-01"));
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-06-01"));
 
-        final SimpleDateFormat sdf = new SimpleDateFormat(HiveSourceConfiguration.HIVE_START_DATE_FORMAT);
+        final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         final Date startDate = sdf.parse("2017-05-15");
 
         final HDFSDatePartitionManager pm = new HDFSDatePartitionManager(JOBNAME,
@@ -159,7 +158,7 @@ public class TestHDFSDatePartitionManager {
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-06-01"));
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-07-01"));
 
-        final SimpleDateFormat sdf = new SimpleDateFormat(HiveSourceConfiguration.HIVE_START_DATE_FORMAT);
+        final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         final Date startDate = sdf.parse("2017-05-03");
 
         final StringValue val1 = new StringValue("datestr=2017-06-02");
@@ -190,7 +189,7 @@ public class TestHDFSDatePartitionManager {
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-06-01"));
         this.fs.mkdirs(new Path(RAW_DATA_PATH, "datestr=2017-07-01"));
 
-        final SimpleDateFormat sdf = new SimpleDateFormat(HiveSourceConfiguration.HIVE_START_DATE_FORMAT);
+        final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         final Date startDate = sdf.parse("2017-06-01");
 
         final StringValue val1 = new StringValue("datestr=2017-05-02");

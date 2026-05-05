@@ -22,7 +22,6 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.uber.marmaray.common.configuration.Configuration;
 import com.uber.marmaray.common.exceptions.JobRuntimeException;
-import jodd.io.StringInputStream;
 import org.apache.commons.collections.map.SingletonMap;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.clients.consumer.ConsumerRecords;

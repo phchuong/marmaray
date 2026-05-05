@@ -42,7 +42,7 @@ import org.apache.kafka.clients.consumer.KafkaConsumer;
 import org.apache.kafka.common.TopicPartition;
 import org.apache.spark.streaming.kafka010.OffsetRange;
 import org.hibernate.validator.constraints.NotEmpty;
-import parquet.Preconditions;
+import org.apache.parquet.Preconditions;
 
 import java.util.ArrayList;
 import java.util.Collections;

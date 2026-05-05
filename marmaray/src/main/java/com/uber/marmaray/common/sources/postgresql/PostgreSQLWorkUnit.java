@@ -14,17 +14,30 @@
  * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
-package com.uber.marmaray.common.sources.hive;
+package com.uber.marmaray.common.sources.postgresql;
 
-import com.google.common.base.Optional;
-import com.uber.marmaray.common.sources.IRunState;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.ToString;
 
-@EqualsAndHashCode
+/**
+ * {@link PostgreSQLWorkUnit} represents a range of rows to read from a PostgreSQL table,
+ * identified by values of the configured incremental column.
+ * The range is [startOffset, endOffset) — start inclusive, end exclusive.
+ */
 @AllArgsConstructor
-public class HiveRunState implements IRunState<HiveRunState> {
+@EqualsAndHashCode
+@ToString
+public class PostgreSQLWorkUnit {
+    /** Inclusive lower bound of the incremental column range. */
     @Getter
-    private Optional<String> partition;
+    private final long startOffset;
+    /** Exclusive upper bound of the incremental column range. */
+    @Getter
+    private final long endOffset;
+
+    public long rowCount() {
+        return this.endOffset - this.startOffset;
+    }
 }

@@ -34,7 +34,7 @@ import org.apache.commons.cli.ParseException;
 import org.apache.hadoop.fs.FileStatus;
 import org.apache.hadoop.fs.FileSystem;
 import org.apache.hadoop.fs.Path;
-import parquet.Preconditions;
+import org.apache.parquet.Preconditions;
 
 @Slf4j
 public class HDFSMetadataPruner {

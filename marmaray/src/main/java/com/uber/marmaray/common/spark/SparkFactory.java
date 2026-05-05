@@ -25,8 +25,6 @@ import com.uber.marmaray.common.configuration.CassandraSinkConfiguration;
 import com.uber.marmaray.common.configuration.Configuration;
 import com.uber.marmaray.common.configuration.ErrorTableConfiguration;
 import com.uber.marmaray.common.configuration.HadoopConfiguration;
-import com.uber.marmaray.common.configuration.HiveConfiguration;
-import com.uber.marmaray.common.configuration.HiveSourceConfiguration;
 import com.uber.marmaray.common.configuration.HoodieConfiguration;
 import com.uber.marmaray.common.configuration.KafkaConfiguration;
 import com.uber.marmaray.common.configuration.SparkConfiguration;
@@ -102,9 +100,6 @@ public class SparkFactory {
             return this.sparkSessionOptional.get();
         }
         final Builder sparkSessionBuilder = SparkSession.builder();
-        if (this.sparkArgs.isHiveSupportEnabled()) {
-            sparkSessionBuilder.enableHiveSupport();
-        }
         this.sparkSessionOptional = Optional.of(sparkSessionBuilder
             .config(createSparkConf()).getOrCreate());
         log.info("Created new SparkSession using {}", sparkArgs);
@@ -192,8 +187,6 @@ public class SparkFactory {
             ErrorData.class,
             ForkData.class,
             ForkOperator.class,
-            HiveConfiguration.class,
-            HiveSourceConfiguration.class,
             HoodieConfiguration.class,
             HoodieSink.class,
             HoodieRecord.class,

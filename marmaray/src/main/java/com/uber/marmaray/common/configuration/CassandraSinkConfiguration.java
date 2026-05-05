@@ -33,7 +33,7 @@ import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.cassandra.dht.Murmur3Partitioner;
 import org.apache.cassandra.hadoop.ConfigHelper;
-import parquet.Preconditions;
+import org.apache.parquet.Preconditions;
 
 import java.io.Serializable;
 import java.util.ArrayList;

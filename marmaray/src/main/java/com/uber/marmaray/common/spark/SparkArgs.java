@@ -49,14 +49,4 @@ public class SparkArgs {
     @NonNull
     private final Configuration configuration;
 
-    /**
-     * Flag to indicate whether Hive support is needed for SparkSession.
-     * It is set to false by default. Use {@link #enableHiveSupport()} to turn it on.
-     */
-    @Getter
-    private boolean hiveSupportEnabled = false;
-
-    public void enableHiveSupport() {
-        this.hiveSupportEnabled = true;
-    }
 }

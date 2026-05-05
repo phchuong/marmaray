@@ -94,7 +94,7 @@ public class TestFileSinkConfiguration extends FileSinkConfigTestUtil {
     @Test(expected = UnsupportedOperationException.class)
     public void testWithPartitionTypeNoneButPartitionKeyStr() {
         final Configuration c = initFileNameAndPath("none", false, "version");
-        c.setProperty(HiveConfiguration.PARTITION_KEY_NAME, "datestr");
+        c.setProperty("marmaray.hive.partition_key_name", "datestr");
         final FileSinkConfiguration conf = new FileSinkConfiguration(c);
     }
 

@@ -49,7 +49,7 @@ import org.apache.hadoop.conf.Configuration;
 import org.apache.hadoop.fs.Path;
 import org.apache.spark.api.java.JavaPairRDD;
 import org.apache.spark.api.java.JavaRDD;
-import parquet.Preconditions;
+import org.apache.parquet.Preconditions;
 import scala.Tuple2;
 
 import java.io.ByteArrayOutputStream;

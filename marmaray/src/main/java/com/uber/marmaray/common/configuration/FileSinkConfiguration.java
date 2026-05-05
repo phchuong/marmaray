@@ -215,7 +215,7 @@ public class FileSinkConfiguration implements Serializable {
             }
             this.sourcePartitionPath = this.conf.getProperty(SOURCE_PARTITION_PATH);
         } else {
-            if (this.conf.getProperty(HiveConfiguration.PARTITION_KEY_NAME).isPresent()) {
+            if (this.conf.getProperty("marmaray.hive.partition_key_name").isPresent()) {
                 throw new UnsupportedOperationException(
                         "The partition type is none and there shouldn't be partition key name in Hive Configuration.");
             }

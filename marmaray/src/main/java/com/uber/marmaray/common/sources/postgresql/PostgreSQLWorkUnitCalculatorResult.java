@@ -14,28 +14,26 @@
  * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
-package com.uber.marmaray.common.sources.hive;
+package com.uber.marmaray.common.sources.postgresql;
 
 import com.uber.marmaray.common.sources.IWorkUnitCalculator;
+import com.uber.marmaray.common.status.BaseStatus;
+import com.uber.marmaray.common.status.IStatus;
 import lombok.Getter;
 import lombok.NonNull;
 
 import java.util.List;
 
-final class ParquetWorkUnitCalculatorResult
-        implements IWorkUnitCalculator.IWorkUnitCalculatorResult<String, HiveRunState> {
+class PostgreSQLWorkUnitCalculatorResult
+        implements IWorkUnitCalculator.IWorkUnitCalculatorResult<PostgreSQLWorkUnit, PostgreSQLRunState> {
 
     @Getter
-    private final HiveRunState nextRunState;
-
-    /**
-     * A workunit in this context is the name of a Hive partition
-     */
+    private final List<PostgreSQLWorkUnit> workUnits;
     @Getter
-    private final List<String> workUnits;
+    private final PostgreSQLRunState nextRunState;
 
-    public ParquetWorkUnitCalculatorResult(@NonNull final List<String> workUnits,
-                                            @NonNull final HiveRunState nextRunState) {
+    PostgreSQLWorkUnitCalculatorResult(@NonNull final List<PostgreSQLWorkUnit> workUnits,
+                                       @NonNull final PostgreSQLRunState nextRunState) {
         this.workUnits = workUnits;
         this.nextRunState = nextRunState;
     }
@@ -43,5 +41,23 @@ final class ParquetWorkUnitCalculatorResult
     @Override
     public boolean hasWorkUnits() {
         return !this.workUnits.isEmpty();
+    }
+
+    @Override
+    public IStatus getStatus() {
+        final BaseStatus status = new BaseStatus();
+        if (!hasWorkUnits()) {
+            status.setStatus(IStatus.Status.IN_PROGRESS);
+        }
+        return status;
+    }
+
+    @Override
+    public String toString() {
+        if (this.workUnits.isEmpty()) {
+            return "workUnits=[]";
+        }
+        final PostgreSQLWorkUnit wu = this.workUnits.get(0);
+        return String.format("workUnit=[%d, %d)", wu.getStartOffset(), wu.getEndOffset());
     }
 }

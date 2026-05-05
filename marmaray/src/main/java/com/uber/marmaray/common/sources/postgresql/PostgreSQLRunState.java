@@ -14,22 +14,22 @@
  * TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
  * IN THE SOFTWARE.
  */
-package com.uber.marmaray.common.util;
+package com.uber.marmaray.common.sources.postgresql;
 
-import com.uber.marmaray.common.configuration.Configuration;
-import com.uber.marmaray.common.configuration.HiveSourceConfiguration;
+import com.uber.marmaray.common.sources.IRunState;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
 
-public final class HiveTestUtil {
-    private HiveTestUtil() {
-        throw new RuntimeException("This test class should never be instantiated");
-    }
-
-    public static HiveSourceConfiguration initializeConfig(final String jobName,
-                                                           final String dataPath)
-    {
-        final Configuration config = new Configuration();
-        config.setProperty(HiveSourceConfiguration.JOB_NAME, jobName);
-        config.setProperty(HiveSourceConfiguration.HIVE_DATA_PATH, dataPath);
-        return new HiveSourceConfiguration(config);
-    }
+/**
+ * {@link PostgreSQLRunState} holds the last successfully processed value of the incremental column.
+ * This is the exclusive upper bound of the range that was read on the previous run, and becomes
+ * the inclusive lower bound for the next run.
+ */
+@AllArgsConstructor
+@EqualsAndHashCode
+public class PostgreSQLRunState implements IRunState<PostgreSQLRunState> {
+    /** Last processed offset (exclusive end of the range read on the previous run). */
+    @Getter
+    private final long lastProcessedOffset;
 }
